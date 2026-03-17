@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mechaholics</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="navbar">
+
+<h1 class="logo">MECHAHOLICS</h1>
+
+<nav>
+
+<ul>
+<li><a href="#about">ABOUT</a></li>
+<li><a href="#timeline">TIMELINE</a></li>
+<li><a href="#achievements">ACHIEVEMENTS</a></li>
+<li><a href="#team">TEAM</a></li>
+<li><a href="#sponsors">SPONSORS</a></li>
+<li><a href="#contact">CONTACT</a></li>
+<li><a href="#apply" class="apply-nav">APPLY NOW</a></li>
+</ul>
+
+</nav>
+
+</div>
+
+</header>
+<!-- APPLY section -->
+<section id="apply" class="apply-section">
+<h2 class="apply-heading">Apply to Mechaholics</h2>
+    <p class="typing-text">
+    <span id="typeText"></span><span class="cursor">|</span>
+    </p>
+<form id="applyForm" class="apply-form">
+
+<!-- NAME -->
+<div class="form-row">
+<div class="form-label">
+    <h4>Name</h4>
+    <p>Your full name</p>
+</div>
+
+<div class="form-input">
+<input type="text" id="name" placeholder="Enter your name" required>
+</div>
+
+</div>
+
+<!-- ROLL -->
+<div class="form-row">
+<div class="form-label">
+<h4>Roll Number</h4>
+<p>NIT Warangal roll number</p>
+</div>
+<div class="form-input">
+<input type="text" id="roll" placeholder="Example: 23MEB0B01" required>
+</div>
+</div>
+
+<!-- BRANCH -->
+<div class="form-row">
+<div class="form-label">
+<h4>Branch</h4>
+<p>Select your department</p>
+</div>
+
+<div class="form-input">
+<select id="branch" required>
+<option value="">Select branch</option>
+<option>Mechanical Engineering</option>
+<option>Electrical and Electronics Engineering</option>
+<option>Electronics and Communication Engineering</option>
+
+</select>
+</div>
+</div>
+
+<!-- BRANCH -->
+<div class="form-row">
+<div class="form-label">
+<h4>Year</h4>
+<p>Select your year</p>
+</div>
+
+<div class="form-input">
+<select id="year1" required>
+<option value="">Select year</option>
+<option>First Year</option>
+<option>Second Year</option>
+<option>Third Year</option>
+</select>
+</div>
+</div>
+
+<!-- email -->
+<div class="form-row">
+<div class="form-label">
+<h4>Email</h4>
+<p>Your email ID</p>
+</div>
+<div class="form-input">
+<input type="email" id="email" placeholder="Example: mechaholics@student.nitw.ac.in" required>
+</div>
+</div>
+
+<!-- Contact number -->
+<div class="form-row">
+<div class="form-label">
+<h4>Contact number</h4>
+<p>Your phone number</p>
+</div>
+<div class="form-input">
+<input type="tel" id="contact" placeholder="Example: 000-6498900" required>
+</div>
+</div>
+
+<!-- DOMAIN -->
+<div class="form-row">
+<div class="form-label">
+<h4>Preference</h4>
+<p>Select the team you want to join</p>
+</div>
+
+<div class="form-input">
+<div class="domain-options">
+<label class="domain-card">
+<input type="radio" name="team" value="HBaja" required>
+<span>HBaja</span>
+</label>
+
+<label class="domain-card">
+<input type="radio" name="team" value="Inspace" required>
+<span>Inspace</span>
+</label>
+
+</div>
+</div>
+</div>
+
+
+<!-- SUB-BRANCH -->
+<div class="form-row" id="sub-branch-row" style="display:none;">
+  <div class="form-label">
+    <h4>Sub-Branch</h4>
+    <p>Select your domain</p>
+  </div>
+  <div class="form-input">
+
+    <!-- HBaja -->
+    <div id="hbaja-options" class="sub-grid">
+      <label class="sub-card">
+        <input type="radio" name="subteam" value="Powertrain" disabled>
+        <span>Powertrain</span>
+      </label>
+      <label class="sub-card">
+        <input type="radio" name="subteam" value="Design" disabled>
+        <span>Design</span>
+      </label>
+      <label class="sub-card">
+        <input type="radio" name="subteam" value="VehicleDynamics" disabled>
+        <span>Vehicle dynamics</span>
+      </label>
+      <label class="sub-card">
+        <input type="radio" name="subteam" value="Braking" disabled>
+        <span>Braking</span>
+      </label>
+      <label class="sub-card">
+        <input type="radio" name="subteam" value="Electrical">
+        <span>Electrical</span>
+      </label>
+      <label class="sub-card">
+        <input type="radio" name="subteam" value="Management" disabled>
+        <span>Management</span>
+      </label>
+    </div>
+    <!-- Inspace -->
+    <div id="inspace-options" class="sub-grid">
+      <label class="sub-card">
+        <input type="radio" name="subteam" value="Electronics">
+        <span>Electronics</span>
+      </label>
+      <label class="sub-card">
+        <input type="radio" name="subteam" value="Mechanical">
+        <span>Mechanical</span>
+      </label>
+    </div>
+  </div>
+</div>
+
+<script>
+  const teamRadios = document.querySelectorAll('input[name="team"]');
+  const subBranch = document.getElementById('sub-branch-row');
+  const hbajaOptions = document.getElementById('hbaja-options');
+  const inspaceOptions = document.getElementById('inspace-options');
+
+  teamRadios.forEach(radio => {
+    radio.addEventListener('change', function() {
+
+      subBranch.style.display = 'grid'; 
+
+      if (this.value === 'HBaja') {
+        hbajaOptions.style.display = 'flex';
+        inspaceOptions.style.display = 'none';
+      } else {
+        hbajaOptions.style.display = 'none';
+        inspaceOptions.style.display = 'flex';
+      }
+
+    });
+  });
+</script>
+
+
+<!-- REASON -->
+
+<div class="form-row">
+
+<div class="form-label">
+<h4>Why Mechaholics?</h4>
+<p>Tell us your interest</p>
+</div>
+
+<div class="form-input">
+<textarea id="reason" placeholder="Explain why you want to join...">  
+</textarea>
+</div>
+
+</div>
+
+<!-- SUBMIT -->
+<div class="submit-container">
+<button type="submit" class="submit-btn">
+Submit Application
+</button>
+
+</div>
+
+</form>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="apply.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
